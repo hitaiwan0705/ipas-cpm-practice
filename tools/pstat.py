@@ -5,6 +5,11 @@ MIN_N=10
 d=json.load(open('clean.json')); S=d['S']
 ret={s['場次ID'] for s in S if '原卷' in s['模式']}
 R=[r for r in d['R'] if r['場次ID'] not in ret]
+blank=lambda r: str(r['學生答案']).strip() in ('','None')
+_ses=C.defaultdict(list)
+for r in R: _ses[r['場次ID']].append(r)
+BROWSE={k for k,v in _ses.items() if sum(blank(r) for r in v)/len(v)>=0.8}   # 整場空白交卷看解析，不計入實測
+R=[r for r in R if r['場次ID'] not in BROWSE]
 for r in R: r['對錯']=int(r['對錯'])
 tot=C.defaultdict(lambda:[0,0])
 for r in R: t=tot[r['學號']]; t[0]+=r['對錯']; t[1]+=1
