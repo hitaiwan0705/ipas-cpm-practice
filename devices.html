@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色彩管理原理圖卡｜iPAS 色彩規劃管理師練習站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+  .toc a{display:inline-block;border:1px solid var(--rule);background:var(--card);border-radius:6px;padding:4px 10px;text-decoration:none;font-size:.9rem}
+  .how{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.93rem}
+  .how ol{margin:4px 0;padding-left:1.4em}
+  .dcard{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:20px 20px 16px;margin:20px 0;display:grid;gap:12px;scroll-margin-top:12px}
+  .eyebrow{margin:0;font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+  .dcard h2{margin:0;font-size:1.3rem;text-wrap:balance}
+  .core{margin:0;font-size:1.02rem;border-left:4px solid var(--accent);padding:2px 0 2px 12px}
+  figure{margin:0}
+  figure svg{width:100%;height:auto;display:block}
+  figcaption{font-size:.86rem;color:var(--muted);margin-top:6px}
+  .seg{justify-self:start;display:inline-flex;border:1px solid var(--accent);border-radius:6px;overflow:hidden}
+  .seg button{font:inherit;font-size:.9rem;border:0;background:var(--card);color:var(--accent);padding:5px 12px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .seg button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;font-size:.92rem}
+  .pair>div{padding:10px 12px}
+  .pair>div+div{border-left:1px solid var(--rule)}
+  .pair b{display:block;margin-bottom:2px}
+  .pair .h{grid-column:1/-1;background:var(--paper);padding:6px 12px;font-size:.82rem;color:var(--muted);border-bottom:1px solid var(--rule)}
+  .foot{font-size:.86rem;color:var(--muted);margin:0}
+  .foot code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink)}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .col{border:1px solid var(--rule);border-radius:6px;padding:12px;display:grid;gap:8px;align-content:start}
+  .col h3{margin:0;font-size:1.02rem}
+  .col p{margin:0;font-size:.88rem;color:var(--muted)}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .steps li{position:relative;border:1px solid var(--ink);border-radius:6px;padding:4px 8px;font-size:.88rem;background:var(--card);text-align:center}
+  .steps li+li{margin-top:20px}
+  .steps li+li::before{content:"";position:absolute;left:50%;top:-21px;height:20px;border-left:1.2px solid var(--muted)}
+  .steps li+li::after{content:"";position:absolute;left:calc(50% - 4px);top:-8px;border:4px solid transparent;border-top:6px solid var(--muted)}
+  .steps li.focal{border-color:var(--accent);background:#EEF2FC;font-weight:700}
+  .steps li small{display:block;color:var(--muted);font-weight:400;font-size:.78rem}
+  .ht{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .ht figure{text-align:center}
+  .ht svg{max-width:220px;margin:0 auto;border:1px solid var(--rule)}
+  .slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+  .slider input{width:min(320px,100%);padding:0}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  .cie{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+  .cie .pin{position:relative}
+  .cie canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .cie svg{position:relative;cursor:crosshair}
+  .readout{border:1px solid var(--rule);border-radius:6px;padding:12px;display:grid;gap:6px;font-size:.93rem}
+  .readout dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+  .readout dt{color:var(--muted)}
+  .readout dd{margin:0}
+  .bayer{display:grid;grid-template-columns:repeat(4,28px);gap:2px}
+  .bayer span{width:28px;height:28px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;border-radius:2px}
+  .cam-side{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;font-size:.9rem}
+  .ext{font-size:.88rem;margin:0}
+  @media (max-width:640px){figure.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}figure.wide svg{min-width:660px}figure.wide::after{content:"← 左右滑動看完整圖 →";display:block;text-align:center;font-size:.78rem;color:var(--muted)}.cols3,.ht,.cie,.pair{grid-template-columns:1fr}.pair>div+div{border-left:0;border-top:1px solid var(--rule)}.cam-side{grid-template-columns:1fr}}
+  @media print{body{background:#fff}.toc,.seg,.slider,.noprint{display:none}.dcard{break-inside:avoid;border:0;padding:0;margin:0 0 18px}@page{size:A4;margin:12mm}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="noprint"><a href="index.html">回練習站</a>　<a href="terms.html">色彩管理術語表</a>　<button class="btn" type="button" onclick="window.print()">列印</button></p>
+<header>
+  <h1>色彩管理原理圖卡</h1>
+  <p>先看懂原理，再背名詞，最後練題。每張卡一個裝置或觀念，對應官方參考指引（科目一 2.7、科目三）與色彩複製評量重點。</p>
+</header>
+<div class="how">
+  <b>怎麼用這六張卡</b>
+  <ol>
+    <li>先讀藍線框住的「一句話」，再看圖找出那句話在圖上的哪裡。</li>
+    <li>有按鈕或滑桿的卡，自己動手切換，看什麼變了、什麼沒變。</li>
+    <li>讀「最容易混淆」兩欄，能說出差異再去練題；卡片底下列出對應題號。</li>
+  </ol>
+</div>
+<ul class="toc" aria-label="圖卡目錄">
+  <li><a href="#display">1 顯示器</a></li>
+  <li><a href="#projector">2 投影機</a></li>
+  <li><a href="#printer">3 印表機</a></li>
+  <li><a href="#halftone">4 半色調網點</a></li>
+  <li><a href="#camera">5 數位相機流程</a></li>
+  <li><a href="#cie">6 色度圖</a></li>
+</ul>
+
+<!-- ───────────── 1 顯示器 ───────────── -->
+<section class="dcard" id="display">
+  <p class="eyebrow">卡 1｜L13203 顯示｜科目一 2.7</p>
+  <h2>顯示器：光閥還是自己發光</h2>
+  <p class="core">LCD 自己不發光，液晶只是控制背光通過多少的「閥」；OLED 與 Micro LED 是每個像素自己發光。</p>
+  <div class="seg noprint" role="group" aria-label="切換畫面內容">
+    <button type="button" data-disp="white" aria-pressed="true">顯示白色</button>
+    <button type="button" data-disp="black" aria-pressed="false">顯示黑色</button>
+  </div>
+  <figure class="wide">
+    <svg viewBox="0 0 720 340" role="img" aria-labelledby="disp-title disp-desc">
+      <title id="disp-title">LCD 與 OLED 的層狀結構</title>
+      <desc id="disp-desc">左邊 LCD 由背光、偏光板、液晶、彩色濾光片、偏光板疊成，光由背光往上穿過；右邊 OLED 由基板與自發光層組成，像素自己發光。顯示黑色時 LCD 仍有漏光，OLED 像素完全關閉。</desc>
+      <defs>
+        <marker id="disp-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B6068"/></marker>
+      </defs>
+      <rect width="720" height="340" fill="#FFFFFF"/>
+      <!-- LCD -->
+      <text x="40" y="28" font-size="16" font-weight="700" fill="#30343A">LCD 液晶</text>
+      <text x="40" y="48" font-size="12" fill="#5B6068">背光一直亮，液晶決定讓多少光通過</text>
+      <!-- 光線 -->
+      <g id="disp-lcd-rays" stroke="#E0A800" stroke-width="2">
+        <line x1="96" y1="292" x2="96" y2="96" marker-end="url(#disp-ar)"/>
+        <line x1="176" y1="292" x2="176" y2="96" marker-end="url(#disp-ar)"/>
+        <line x1="256" y1="292" x2="256" y2="96" marker-end="url(#disp-ar)"/>
+      </g>
+      <g font-size="12" fill="#30343A">
+        <rect x="64" y="272" width="224" height="28" rx="4" fill="#FFF4CC" stroke="#30343A"/><text x="176" y="291" text-anchor="middle">背光模組（白光 LED）</text>
+        <rect x="64" y="236" width="224" height="20" rx="4" fill="#F2F2EF" stroke="#30343A"/><text x="176" y="250" text-anchor="middle">偏光板</text>
+        <rect id="disp-lc" x="64" y="196" width="224" height="28" rx="4" fill="#EEF2FC" stroke="#2148B8" stroke-width="1.6"/><text id="disp-lc-t" x="176" y="215" text-anchor="middle" font-weight="700" fill="#2148B8">液晶＋TFT：光閥（開）</text>
+        <rect x="64" y="160" width="224" height="24" rx="4" fill="#FFFFFF" stroke="#30343A"/>
+        <rect x="68" y="164" width="72" height="16" fill="#D33" opacity=".85"/><rect x="140" y="164" width="72" height="16" fill="#2A2" opacity=".85"/><rect x="212" y="164" width="72" height="16" fill="#36C" opacity=".85"/>
+        <text x="304" y="176" fill="#5B6068">彩色濾光片</text>
+        <rect x="64" y="128" width="224" height="20" rx="4" fill="#F2F2EF" stroke="#30343A"/><text x="176" y="142" text-anchor="middle">偏光板</text>
+      </g>
+      <rect id="disp-lcd-out" x="112" y="60" width="128" height="28" rx="4" fill="#FFFFFF" stroke="#30343A"/>
+      <text id="disp-lcd-out-t" x="176" y="79" text-anchor="middle" font-size="12" fill="#30343A">畫面：白</text>
+      <text x="304" y="214" font-size="12" fill="#5B6068">← 液晶只是開關</text>
+      <text x="304" y="290" font-size="12" fill="#5B6068">← 光從這裡來</text>
+      <!-- 分隔 -->
+      <line x1="400" y1="20" x2="400" y2="320" stroke="#D6D7D2"/>
+      <!-- OLED -->
+      <text x="432" y="28" font-size="16" font-weight="700" fill="#30343A">OLED／Micro LED</text>
+      <text x="432" y="48" font-size="12" fill="#5B6068">沒有背光，每個像素自己發光</text>
+      <g id="disp-oled-rays" stroke-width="2">
+        <line x1="488" y1="196" x2="488" y2="96" stroke="#D33" marker-end="url(#disp-ar)"/>
+        <line x1="568" y1="196" x2="568" y2="96" stroke="#2A2" marker-end="url(#disp-ar)"/>
+        <line x1="648" y1="196" x2="648" y2="96" stroke="#36C" marker-end="url(#disp-ar)"/>
+      </g>
+      <g font-size="12" fill="#30343A">
+        <rect x="448" y="272" width="240" height="28" rx="4" fill="#F2F2EF" stroke="#30343A"/><text x="568" y="291" text-anchor="middle">基板＋TFT（控制電流）</text>
+        <rect x="448" y="236" width="240" height="20" rx="4" fill="#FFFFFF" stroke="#30343A"/><text x="568" y="250" text-anchor="middle">電極</text>
+        <rect x="448" y="196" width="240" height="28" rx="4" fill="#EEF2FC" stroke="#2148B8" stroke-width="1.6"/>
+        <rect id="disp-o1" x="452" y="200" width="72" height="20" fill="#D33"/><rect id="disp-o2" x="532" y="200" width="72" height="20" fill="#2A2"/><rect id="disp-o3" x="612" y="200" width="72" height="20" fill="#36C"/>
+        <text x="568" y="186" text-anchor="middle" font-weight="700" fill="#2148B8">自發光層（R／G／B 子像素）</text>
+      </g>
+      <rect id="disp-oled-out" x="504" y="60" width="128" height="28" rx="4" fill="#FFFFFF" stroke="#30343A"/>
+      <text id="disp-oled-out-t" x="568" y="79" text-anchor="middle" font-size="12" fill="#30343A">畫面：白</text>
+      <text id="disp-note" x="360" y="328" text-anchor="middle" font-size="12" fill="#5B6068">白色：LCD 讓背光通過；OLED 三色子像素一起發光（加法混色）</text>
+    </svg>
+    <figcaption>按「顯示黑色」：LCD 的液晶關到最小仍會漏光，所以暗室看起來是深灰；OLED 像素直接關掉，是真正的黑，對比因此較高。</figcaption>
+  </figure>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>LCD（非自發光）</b>背光＋偏光板＋液晶＋彩色濾光片。黑色偏灰，對比受漏光限制。</div>
+    <div><b>OLED／Micro LED（自發光）</b>OLED 用有機材料、Micro LED 用無機微型 LED；像素可單獨關閉。</div>
+  </div>
+  <p class="foot">也要會：螢幕色溫模式 9300 K 偏藍、6500 K 是 sRGB 的 D65、5000 K 用於印刷對色。對應題：<code>L13-7107</code> <code>L13-7108</code> <code>L13-7109</code></p>
+</section>
+
+<!-- ───────────── 2 投影機 ───────────── -->
+<section class="dcard" id="projector">
+  <p class="eyebrow">卡 2｜L13203 顯示｜科目一 2.7、科目三 2.3</p>
+  <h2>投影機：輪流投色還是同時投色</h2>
+  <p class="core">單晶片 DLP 用色輪「輪流」投出紅綠藍，靠眼睛的時間混色合成；3LCD 把白光分成三色，三片液晶「同時」投出。</p>
+  <figure class="wide">
+    <svg viewBox="0 0 720 400" role="img" aria-labelledby="proj-title proj-desc">
+      <title id="proj-title">DLP 與 3LCD 投影機的光路與時間比較</title>
+      <desc id="proj-desc">上方 DLP 光路：光源、色輪、DMD 微鏡、鏡頭；中間 3LCD 光路：光源、分光鏡、三片液晶、合光稜鏡、鏡頭；下方時間軸顯示 DLP 在一個畫面時間內依序投出紅綠藍，3LCD 三色全程同時投出。</desc>
+      <defs><marker id="proj-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B6068"/></marker></defs>
+      <rect width="720" height="400" fill="#FFFFFF"/>
+      <g font-size="12" fill="#30343A">
+        <!-- DLP row -->
+        <text x="24" y="28" font-size="16" font-weight="700">單晶片 DLP</text>
+        <g stroke="#5B6068" stroke-width="1.2" fill="none">
+          <line x1="132" y1="68" x2="200" y2="68" marker-end="url(#proj-ar)"/>
+          <line x1="296" y1="68" x2="364" y2="68" marker-end="url(#proj-ar)"/>
+          <line x1="524" y1="68" x2="592" y2="68" marker-end="url(#proj-ar)"/>
+        </g>
+        <rect x="36" y="48" width="96" height="40" rx="6" fill="#FFF4CC" stroke="#30343A"/><text x="84" y="73" text-anchor="middle">白光光源</text>
+        <!-- color wheel -->
+        <g transform="translate(248,68)">
+          <path d="M0,0 L0,-28 A28,28 0 0 1 24.25,14 Z" fill="#D33"/>
+          <path d="M0,0 L24.25,14 A28,28 0 0 1 -24.25,14 Z" fill="#2A2"/>
+          <path d="M0,0 L-24.25,14 A28,28 0 0 1 0,-28 Z" fill="#36C"/>
+          <circle r="28" fill="none" stroke="#30343A"/>
+        </g>
+        <text x="248" y="116" text-anchor="middle">色輪（旋轉）</text>
+        <rect x="364" y="44" width="160" height="48" rx="6" fill="#EEF2FC" stroke="#2148B8" stroke-width="1.6"/>
+        <text x="444" y="64" text-anchor="middle" font-weight="700" fill="#2148B8">DMD 數位微鏡</text>
+        <text x="444" y="82" text-anchor="middle" font-size="11" fill="#5B6068">每面小鏡約 ±12° 翻轉</text>
+        <rect x="592" y="48" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="640" y="73" text-anchor="middle">鏡頭</text>
+        <!-- 3LCD row -->
+        <text x="24" y="156" font-size="16" font-weight="700">3LCD</text>
+        <g stroke="#5B6068" stroke-width="1.2" fill="none">
+          <line x1="132" y1="216" x2="180" y2="216" marker-end="url(#proj-ar)"/>
+          <path d="M276,204 L300,204 Q308,204 308,196 L308,188 Q308,180 316,180 L336,180" stroke="#D33" marker-end="url(#proj-ar)"/>
+          <line x1="276" y1="216" x2="336" y2="216" stroke="#2A2" marker-end="url(#proj-ar)"/>
+          <path d="M276,228 L300,228 Q308,228 308,236 L308,244 Q308,252 316,252 L336,252" stroke="#36C" marker-end="url(#proj-ar)"/>
+          <path d="M408,180 L436,180 Q444,180 444,188 L444,196 Q444,204 452,204 L464,204" stroke="#D33" marker-end="url(#proj-ar)"/>
+          <line x1="408" y1="216" x2="464" y2="216" stroke="#2A2" marker-end="url(#proj-ar)"/>
+          <path d="M408,252 L436,252 Q444,252 444,244 L444,236 Q444,228 452,228 L464,228" stroke="#36C" marker-end="url(#proj-ar)"/>
+          <line x1="544" y1="216" x2="592" y2="216" marker-end="url(#proj-ar)"/>
+        </g>
+        <rect x="36" y="196" width="96" height="40" rx="6" fill="#FFF4CC" stroke="#30343A"/><text x="84" y="221" text-anchor="middle">白光光源</text>
+        <rect x="180" y="192" width="96" height="48" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="228" y="212" text-anchor="middle">分光鏡</text><text x="228" y="228" text-anchor="middle" font-size="11" fill="#5B6068">分成三色</text>
+        <rect x="336" y="168" width="72" height="24" rx="4" fill="#FBE6E4" stroke="#D33"/><text x="372" y="184" text-anchor="middle">LCD 紅</text>
+        <rect x="336" y="204" width="72" height="24" rx="4" fill="#E3F2E8" stroke="#2A2"/><text x="372" y="220" text-anchor="middle">LCD 綠</text>
+        <rect x="336" y="240" width="72" height="24" rx="4" fill="#E7EEFB" stroke="#36C"/><text x="372" y="256" text-anchor="middle">LCD 藍</text>
+        <rect x="464" y="192" width="80" height="48" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="504" y="212" text-anchor="middle">合光稜鏡</text><text x="504" y="228" text-anchor="middle" font-size="11" fill="#5B6068">三色合一</text>
+        <rect x="592" y="196" width="96" height="40" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="640" y="221" text-anchor="middle">鏡頭</text>
+        <!-- timeline -->
+        <line x1="24" y1="288" x2="696" y2="288" stroke="#D6D7D2"/>
+        <text x="24" y="312" font-size="13" font-weight="700">同一格畫面（約 1/60 秒）內，各色出現的時間</text>
+        <text x="24" y="344">DLP</text>
+        <rect x="96" y="330" width="96" height="20" fill="#D33"/><rect x="192" y="330" width="96" height="20" fill="#2A2"/><rect x="288" y="330" width="96" height="20" fill="#36C"/>
+        <rect x="384" y="330" width="96" height="20" fill="#D33"/><rect x="480" y="330" width="96" height="20" fill="#2A2"/><rect x="576" y="330" width="96" height="20" fill="#36C"/>
+        <text x="24" y="372">3LCD</text>
+        <rect x="96" y="358" width="576" height="6" fill="#D33"/><rect x="96" y="364" width="576" height="6" fill="#2A2"/><rect x="96" y="370" width="576" height="6" fill="#36C"/>
+        <text x="96" y="396" font-size="11" fill="#5B6068">時間 →　DLP：任一瞬間只有一色（時間混色）；3LCD：三色全程同時存在（空間合光）</text>
+      </g>
+    </svg>
+    <figcaption>DLP 快速移動視線時可能看到紅綠藍分離的「彩虹效應」，原因就是三色不是同時出現。</figcaption>
+  </figure>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>DLP（反射式）</b>DMD 微鏡反射光；單晶片靠色輪依時間輪流投色。</div>
+    <div><b>3LCD（穿透式）</b>分光鏡分出三色，各經一片液晶，再用稜鏡同時合成。</div>
+  </div>
+  <p class="foot">對應題：<code>L13-7110</code></p>
+</section>
+
+<!-- ───────────── 3 印表機 ───────────── -->
+<section class="dcard" id="printer">
+  <p class="eyebrow">卡 3｜L13205 印刷｜科目一 2.7</p>
+  <h2>印表機：色料怎麼上到紙上</h2>
+  <p class="core">噴墨與雷射每一點只有「印／不印」，深淺要靠網點；熱昇華每一點能調濃度，是連續調。</p>
+  <div class="cols3">
+    <div class="col">
+      <h3>噴墨（墨水）</h3>
+      <ol class="steps">
+        <li>墨水匣供墨</li>
+        <li class="focal">噴頭擠出墨滴<small>熱氣泡：加熱產生氣泡<br>壓電：晶體通電變形</small></li>
+        <li>墨滴落在紙上<small>二值：印或不印</small></li>
+      </ol>
+      <p>壓電不加熱，可用的墨水較多，UV 印表機多用壓電。按需式（DOD）之外還有連續式、靜電式。</p>
+    </div>
+    <div class="col">
+      <h3>雷射（碳粉，電子照相）</h3>
+      <ol class="steps">
+        <li>感光鼓均勻充電</li>
+        <li class="focal">雷射曝光改變電荷</li>
+        <li>碳粉吸附到曝光處</li>
+        <li>轉印到紙上</li>
+        <li>加熱加壓定影<small>二值：印或不印</small></li>
+      </ol>
+      <p>雷射是「寫電荷」的光，不是加熱墨水。彩色機四色碳粉依序疊印。</p>
+    </div>
+    <div class="col">
+      <h3>熱昇華（染料）</h3>
+      <ol class="steps">
+        <li>色帶：Y、M、C、保護膜</li>
+        <li>熱印頭依溫度加熱</li>
+        <li class="focal">染料昇華滲入相紙<small>每點濃度可調：連續調</small></li>
+      </ol>
+      <p>相片亭常用，沒有網點顆粒。另有「熱溶式」熱轉印，是把色帶上的蠟或樹脂熔印到紙上。</p>
+    </div>
+  </div>
+  <figure class="wide">
+    <svg viewBox="0 0 720 132" role="img" aria-labelledby="prt-title prt-desc">
+      <title id="prt-title">二值網點與連續調的放大比較</title>
+      <desc id="prt-desc">左邊為噴墨與雷射的放大：同樣大小的點疏密不同，表現由淺到深；右邊為熱昇華的放大：沒有點，濃度由淺到深連續變化。</desc>
+      <defs>
+        <linearGradient id="prt-g" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C2185B"/></linearGradient>
+        <pattern id="prt-d1" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2" fill="#C2185B"/></pattern>
+        <pattern id="prt-d2" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#C2185B"/></pattern>
+        <pattern id="prt-d3" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#C2185B"/></pattern>
+        <pattern id="prt-d4" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="2" fill="#C2185B"/></pattern>
+      </defs>
+      <rect width="720" height="132" fill="#FFFFFF"/>
+      <text x="24" y="20" font-size="13" font-weight="700" fill="#30343A">噴墨、雷射放大：只有「點」</text>
+      <rect x="24" y="32" width="80" height="64" fill="url(#prt-d1)" stroke="#D6D7D2"/>
+      <rect x="104" y="32" width="80" height="64" fill="url(#prt-d2)" stroke="#D6D7D2"/>
+      <rect x="184" y="32" width="80" height="64" fill="url(#prt-d3)" stroke="#D6D7D2"/>
+      <rect x="264" y="32" width="80" height="64" fill="url(#prt-d4)" stroke="#D6D7D2"/>
+      <text x="24" y="116" font-size="12" fill="#5B6068">淺 → 深：點的疏密（或大小）改變，每點顏色一樣</text>
+      <text x="392" y="20" font-size="13" font-weight="700" fill="#30343A">熱昇華放大：濃度連續變化</text>
+      <rect x="392" y="32" width="304" height="64" fill="url(#prt-g)" stroke="#D6D7D2"/>
+      <text x="392" y="116" font-size="12" fill="#5B6068">淺 → 深：每一點本身的濃度改變，沒有網點</text>
+    </svg>
+  </figure>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>熱氣泡 vs 壓電</b>熱氣泡靠「加熱」產生氣泡；壓電靠「晶體變形」，不加熱。</div>
+    <div><b>熱昇華 vs 熱溶</b>熱昇華：染料滲入、連續調；熱溶：蠟或樹脂熔印、需網點。</div>
+  </div>
+  <p class="foot">對應題：<code>L13-7112</code> <code>L13-7113</code> <code>L13-7114</code>　延伸：平版印刷機 3D 動畫 <a href="https://amix-design.com/asoboad/tools/3d-offset/" target="_blank" rel="noopener">OFFSET PRESS 3D</a>、<a href="https://ginohung.github.io/print3d/" target="_blank" rel="noopener">張頁印刷 3D 模擬</a></p>
+</section>
+
+<!-- ───────────── 4 網點 ───────────── -->
+<section class="dcard" id="halftone">
+  <p class="eyebrow">卡 4｜L13205 印刷｜色彩複製評量重點</p>
+  <h2>半色調網點：AM 改大小，FM 改疏密</h2>
+  <p class="core">印刷油墨只有「有墨／沒墨」，所以用網點騙過眼睛：AM（調幅）網點間距固定、改變大小；FM（調頻）網點大小固定、改變疏密。</p>
+  <div class="slider noprint">
+    <label for="ht-t">網點覆蓋率</label>
+    <input id="ht-t" type="range" min="0" max="100" step="5" value="40" aria-describedby="ht-v">
+    <span id="ht-v" class="num">40%</span>
+  </div>
+  <div class="ht">
+    <figure>
+      <svg id="ht-am" viewBox="0 0 160 160" role="img" aria-labelledby="htam-title htam-desc">
+        <title id="htam-title">AM 調幅網點</title>
+        <desc id="htam-desc">網點排在固定間距的格子上，覆蓋率越高網點越大。</desc>
+        <rect width="160" height="160" fill="#FFFFFF"/>
+        <g id="ht-am-g" fill="#1B8FC9"></g>
+      </svg>
+      <figcaption><b>AM 調幅</b>：格子固定（網線數，如 175 lpi），點變大</figcaption>
+    </figure>
+    <figure>
+      <svg id="ht-fm" viewBox="0 0 160 160" role="img" aria-labelledby="htfm-title htfm-desc">
+        <title id="htfm-title">FM 調頻網點</title>
+        <desc id="htfm-desc">大小相同的細小網點隨機分布，覆蓋率越高網點越密。</desc>
+        <rect width="160" height="160" fill="#FFFFFF"/>
+        <g id="ht-fm-g" fill="#1B8FC9"></g>
+      </svg>
+      <figcaption><b>FM 調頻</b>：點大小固定，點變多變密</figcaption>
+    </figure>
+  </div>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>AM 調幅</b>改「大小」。網線數決定細緻度；四色網角錯開，若網角衝突會產生撞網（摩爾紋）。</div>
+    <div><b>FM 調頻</b>改「疏密」。沒有固定網角，不易撞網、細節好，但對印刷穩定性要求較高。</div>
+  </div>
+  <p class="foot">記法：調「幅」＝網點的幅度（大小）；調「頻」＝出現的頻率（疏密）。對應題：<code>L13-7115</code>　延伸：<a href="https://print-museum.netlify.app/" target="_blank" rel="noopener">印刷 3D 博物館</a>（網點放大鏡、網角與玫瑰斑）</p>
+</section>
+
+<!-- ───────────── 5 相機 ───────────── -->
+<section class="dcard" id="camera">
+  <p class="eyebrow">卡 5｜L13204 攝影｜科目一 2.7、科目三 2.3</p>
+  <h2>數位相機：從一格一色到一張 sRGB 照片</h2>
+  <p class="core">感測器每格只記一種顏色（彩色濾鏡陣列），相機用色彩內插補齊三色，再做白平衡、色彩校正矩陣、色調曲線，最後存成 sRGB JPEG；RAW 則停在感測器資料，留到後製再做。</p>
+  <figure class="wide">
+    <svg viewBox="0 0 736 236" role="img" aria-labelledby="cam-title cam-desc">
+      <title id="cam-title">數位相機影像處理流程</title>
+      <desc id="cam-desc">光線經光圈快門進入感測器與彩色濾鏡陣列，依序經過色彩內插、白平衡、色彩校正矩陣、色調曲線，輸出 sRGB JPEG；RAW 檔從感測器分出，保留未處理資料。</desc>
+      <defs>
+        <marker id="cam-ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5B6068"/></marker>
+        <marker id="cam-ar2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2148B8"/></marker>
+      </defs>
+      <rect width="736" height="236" fill="#FFFFFF"/>
+      <g stroke="#5B6068" stroke-width="1.2" fill="none">
+        <line x1="96" y1="72" x2="116" y2="72" marker-end="url(#cam-ar)"/>
+        <line x1="200" y1="72" x2="220" y2="72" marker-end="url(#cam-ar)"/>
+        <line x1="304" y1="72" x2="324" y2="72" marker-end="url(#cam-ar)"/>
+        <line x1="408" y1="72" x2="428" y2="72" marker-end="url(#cam-ar)"/>
+        <line x1="512" y1="72" x2="532" y2="72" marker-end="url(#cam-ar)"/>
+        <line x1="616" y1="72" x2="636" y2="72" marker-end="url(#cam-ar)"/>
+        <path d="M156,100 L156,160 Q156,168 164,168 L216,168" stroke="#2148B8" stroke-dasharray="5,4" marker-end="url(#cam-ar2)"/>
+      </g>
+      <g font-size="12" fill="#30343A" text-anchor="middle">
+        <rect x="12" y="44" width="84" height="56" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="54" y="68" font-weight="700">光圈・快門</text><text x="54" y="86" font-size="11" fill="#5B6068">曝光、景深</text>
+        <rect x="116" y="44" width="84" height="56" rx="6" fill="#EEF2FC" stroke="#2148B8" stroke-width="1.6"/><text x="158" y="68" font-weight="700" fill="#2148B8">感測器 CFA</text><text x="158" y="86" font-size="11" fill="#5B6068">每格只記一色</text>
+        <rect x="220" y="44" width="84" height="56" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="262" y="68" font-weight="700">色彩內插</text><text x="262" y="86" font-size="11" fill="#5B6068">補齊另兩色</text>
+        <rect x="324" y="44" width="84" height="56" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="366" y="68" font-weight="700">白平衡</text><text x="366" y="86" font-size="11" fill="#5B6068">去除光源色偏</text>
+        <rect x="428" y="44" width="84" height="56" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="470" y="68" font-weight="700">CCM 矩陣</text><text x="470" y="86" font-size="11" fill="#5B6068">轉成標準色</text>
+        <rect x="532" y="44" width="84" height="56" rx="6" fill="#FFFFFF" stroke="#30343A"/><text x="574" y="68" font-weight="700">色調曲線</text><text x="574" y="86" font-size="11" fill="#5B6068">gamma、對比</text>
+        <rect x="636" y="44" width="88" height="56" rx="6" fill="#F2F2EF" stroke="#30343A"/><text x="680" y="68" font-weight="700">sRGB JPEG</text><text x="680" y="86" font-size="11" fill="#5B6068">8 bit 有損壓縮</text>
+        <rect x="216" y="148" width="400" height="40" rx="6" fill="#FFFFFF" stroke="#2148B8" stroke-dasharray="4,4"/>
+        <text x="416" y="173" fill="#2148B8">RAW 檔：保留感測器原始資料（高位元），後面步驟留到電腦上再做</text>
+      </g>
+      <text x="12" y="24" font-size="13" font-weight="700" fill="#30343A">JPEG：相機內全部做完</text>
+      <text x="12" y="220" font-size="12" fill="#5B6068">白平衡、色彩空間都已「烤」進 JPEG，事後可調空間小；RAW 可以事後重選白平衡與色彩空間。</text>
+    </svg>
+  </figure>
+  <div class="cam-side">
+    <div class="bayer" role="img" aria-label="Bayer 彩色濾鏡陣列 4 乘 4 範例：紅綠交錯一列、綠藍交錯一列，綠色占一半">
+      <span style="background:#C62828">R</span><span style="background:#2E7D32">G</span><span style="background:#C62828">R</span><span style="background:#2E7D32">G</span>
+      <span style="background:#2E7D32">G</span><span style="background:#1E50B4">B</span><span style="background:#2E7D32">G</span><span style="background:#1E50B4">B</span>
+      <span style="background:#C62828">R</span><span style="background:#2E7D32">G</span><span style="background:#C62828">R</span><span style="background:#2E7D32">G</span>
+      <span style="background:#2E7D32">G</span><span style="background:#1E50B4">B</span><span style="background:#2E7D32">G</span><span style="background:#1E50B4">B</span>
+    </div>
+    <div><b>Bayer 排列（RGGB）</b>：綠 50%、紅 25%、藍 25%。人眼對綠光最敏感、亮度細節多來自綠色，所以綠色放最多。內插估得不好時，細密條紋會出現假色、彩色摩爾紋。</div>
+  </div>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>光圈大小 vs f 值</b>f 值越大、開口越小、景深越深（前後都清楚）；進光變少要放慢快門。</div>
+    <div><b>曝光值 Ev = Av + Tv</b>Av = log₂(N²)、Tv = log₂(1/t)。f/8、1/125 秒：6 + 7 ≈ 13。</div>
+  </div>
+  <p class="foot">對應題：<code>L13-7102</code> <code>L13-7103</code> <code>L13-7104</code> <code>L13-7105</code> <code>L13-7106</code> <code>L13-7202</code>（CCM 用 ColorChecker 求得）</p>
+</section>
+
+<!-- ───────────── 6 色度圖 ───────────── -->
+<section class="dcard" id="cie">
+  <p class="eyebrow">卡 6｜L13103 色彩系統｜科目三 1.3–1.4</p>
+  <h2>CIE xy 色度圖：主波長、色純度、色域</h2>
+  <p class="core">馬蹄形彎邊是單一波長的光（光譜軌跡），底邊是紫紅線。從白點畫線穿過某色，交到彎邊的波長是「主波長」（色相）；某色離白點的距離占整段的比例是「色純度」（彩度）。</p>
+  <div class="seg noprint" role="group" aria-label="範例色">
+    <button type="button" data-pt="0.45,0.47" aria-pressed="true">黃色</button>
+    <button type="button" data-pt="0.20,0.20" aria-pressed="false">藍色</button>
+    <button type="button" data-pt="0.40,0.20" aria-pressed="false">紫紅色</button>
+    <button type="button" data-pt="0.10,0.70" aria-pressed="false">超出 sRGB 的綠</button>
+  </div>
+  <div class="cie">
+    <figure class="plot">
+      <div class="pin"><canvas id="cie-cv" width="920" height="984" aria-hidden="true"></canvas>
+      <svg id="cie-svg" viewBox="0 0 460 492" role="img" aria-labelledby="cie-title cie-desc">
+        <title id="cie-title">CIE 1931 xy 色度圖</title>
+        <desc id="cie-desc">馬蹄形的光譜軌跡標示各波長，底邊為紫紅線；圖中標出 D65 白點與 sRGB 三原色三角形，點選任一位置會畫出白點到光譜軌跡的連線並計算主波長與色純度。</desc>
+        <g stroke="#D6D7D2" stroke-width="0.8"><line x1="48.0" y1="456" x2="48.0" y2="24.0"/><line x1="96.0" y1="456" x2="96.0" y2="24.0"/><line x1="144.0" y1="456" x2="144.0" y2="24.0"/><line x1="192.0" y1="456" x2="192.0" y2="24.0"/><line x1="240.0" y1="456" x2="240.0" y2="24.0"/><line x1="288.0" y1="456" x2="288.0" y2="24.0"/><line x1="336.0" y1="456" x2="336.0" y2="24.0"/><line x1="384.0" y1="456" x2="384.0" y2="24.0"/><line x1="432.0" y1="456" x2="432.0" y2="24.0"/><line x1="48" y1="456.0" x2="432.0" y2="456.0"/><line x1="48" y1="408.0" x2="432.0" y2="408.0"/><line x1="48" y1="360.0" x2="432.0" y2="360.0"/><line x1="48" y1="312.0" x2="432.0" y2="312.0"/><line x1="48" y1="264.0" x2="432.0" y2="264.0"/><line x1="48" y1="216.0" x2="432.0" y2="216.0"/><line x1="48" y1="168.0" x2="432.0" y2="168.0"/><line x1="48" y1="120.0" x2="432.0" y2="120.0"/><line x1="48" y1="72.0" x2="432.0" y2="72.0"/><line x1="48" y1="24.0" x2="432.0" y2="24.0"/></g>
+        <g font-size="10" fill="#5B6068"><text x="48.0" y="470" text-anchor="middle">0.0</text><text x="96.0" y="470" text-anchor="middle">0.1</text><text x="144.0" y="470" text-anchor="middle">0.2</text><text x="192.0" y="470" text-anchor="middle">0.3</text><text x="240.0" y="470" text-anchor="middle">0.4</text><text x="288.0" y="470" text-anchor="middle">0.5</text><text x="336.0" y="470" text-anchor="middle">0.6</text><text x="384.0" y="470" text-anchor="middle">0.7</text><text x="432.0" y="470" text-anchor="middle">0.8</text><text x="42" y="459.0" text-anchor="end">0.0</text><text x="42" y="411.0" text-anchor="end">0.1</text><text x="42" y="363.0" text-anchor="end">0.2</text><text x="42" y="315.0" text-anchor="end">0.3</text><text x="42" y="267.0" text-anchor="end">0.4</text><text x="42" y="219.0" text-anchor="end">0.5</text><text x="42" y="171.0" text-anchor="end">0.6</text><text x="42" y="123.0" text-anchor="end">0.7</text><text x="42" y="75.0" text-anchor="end">0.8</text><text x="42" y="27.0" text-anchor="end">0.9</text><text x="432.0" y="484" text-anchor="end" font-size="11">x</text><text x="42" y="18.0" font-size="11">y</text></g>
+        <path d="M131.6,453.6 L131.2,453.7 L130.3,453.6 L129.1,452.7 L126.9,450.8 L123.2,447.5 L117.1,441.7 L107.6,428.3 L100.6,414.3 L91.8,392.3 L81.0,359.7 L69.8,314.4 L59.3,257.9 L51.9,197.6 L49.9,141.7 L54.7,95.9 L66.7,66.2 L83.7,55.8 L102.8,59.4 L122.3,69.2 L158.2,93.9 L192.8,123.7 L227.1,156.2 L261.2,189.7 L294.0,222.4 L324.1,252.4 L349.0,277.2 L367.6,295.7 L379.9,308.0 L387.8,315.8 L393.1,321.2 L396.5,324.5 L398.4,326.4 L400.0,328.0 L400.7,328.7" fill="none" stroke="#30343A" stroke-width="1.4"/>
+        <line x1="400.7" y1="328.7" x2="131.6" y2="453.6" stroke="#30343A" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="259.2" y="427.2" font-size="11" fill="#5B6068">紫紅線（非光譜色）</text>
+        <g font-size="10" fill="#30343A"><circle cx="131.6" cy="453.6" r="2" fill="#30343A"/><text x="105.6" y="457.6">380</text><circle cx="117.1" cy="441.7" r="2" fill="#30343A"/><text x="89.1" y="447.7">460</text><circle cx="107.6" cy="428.3" r="2" fill="#30343A"/><text x="79.6" y="432.3">470</text><circle cx="91.8" cy="392.3" r="2" fill="#30343A"/><text x="63.8" y="396.3">480</text><circle cx="69.8" cy="314.4" r="2" fill="#30343A"/><text x="75.8" y="318.4">490</text><circle cx="51.9" cy="197.6" r="2" fill="#30343A"/><text x="57.9" y="201.6">500</text><circle cx="54.7" cy="95.9" r="2" fill="#30343A"/><text x="60.7" y="101.9">510</text><circle cx="83.7" cy="55.8" r="2" fill="#30343A"/><text x="87.7" y="47.8">520</text><circle cx="158.2" cy="93.9" r="2" fill="#30343A"/><text x="166.2" y="89.9">540</text><circle cx="227.1" cy="156.2" r="2" fill="#30343A"/><text x="235.1" y="154.2">560</text><circle cx="294.0" cy="222.4" r="2" fill="#30343A"/><text x="302.0" y="222.4">580</text><circle cx="349.0" cy="277.2" r="2" fill="#30343A"/><text x="357.0" y="279.2">600</text><circle cx="379.9" cy="308.0" r="2" fill="#30343A"/><text x="387.9" y="312.0">620</text><circle cx="400.7" cy="328.7" r="2" fill="#30343A"/><text x="406.7" y="338.7">700</text></g>
+        <polygon points="355.2,297.6 192.0,168.0 120.0,427.2" fill="none" stroke="#30343A" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="206.4" y="206.4" font-size="11" fill="#30343A">sRGB 色域</text>
+        <line id="cie-line" x1="0" y1="0" x2="0" y2="0" stroke="#2148B8" stroke-width="1.6" visibility="hidden"/>
+        <circle id="cie-hit" r="4" fill="#FFFFFF" stroke="#2148B8" stroke-width="1.6" visibility="hidden"/>
+        <circle cx="198.1" cy="298.1" r="4" fill="#30343A"/>
+        <text x="206.1" y="312.1" font-size="11" fill="#30343A">D65 白點</text>
+        <circle id="cie-pt" r="6" fill="#2148B8" stroke="#FFFFFF" stroke-width="1.6" visibility="hidden"/>
+      </svg></div>
+      <figcaption>點選圖上任一位置（或按上方範例）。底色只是示意，實際顏色取決於亮度與顯示器。</figcaption>
+    </figure>
+    <div class="readout" aria-live="polite">
+      <b>計算結果</b>
+      <dl>
+        <dt>色度座標</dt><dd id="cie-xy" class="num">—</dd>
+        <dt id="cie-wl-l">主波長</dt><dd id="cie-wl" class="num">—</dd>
+        <dt>色純度</dt><dd id="cie-pe" class="num">—</dd>
+        <dt>sRGB 螢幕</dt><dd id="cie-in">—</dd>
+      </dl>
+      <p class="meta" id="cie-why" style="margin:0">色純度 ＝ 白點到該色的距離 ÷ 白點到邊界的距離。白點為 0，光譜色為 1。</p>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="h">最容易混淆</div>
+    <div><b>主波長 vs 補色波長</b>延長線若落在紫紅線上（紫紅色），改從反方向交光譜軌跡，稱補色波長。</div>
+    <div><b>xy vs u'v'</b>xy 圖知覺不均勻（麥克亞當橢圓在綠區大、藍區小）；1976 u'v' 圖較均勻，常用於顯示器與 LED 色容差。</div>
+  </div>
+  <p class="foot">也要會：兩色光混合一定落在兩點連線上（格拉斯曼定律），所以三原色圍成的三角形就是色域，三角形外的色混不出來。對應題：<code>L13-7005</code>–<code>L13-7010</code></p>
+</section>
+
+<p class="meta">資料來源：iPAS 色彩規劃管理師參考指引（科目一 2.7、科目三 1.1–2.3）；陳鴻興〈色彩複製〉、徐明景〈色彩管理系統〉評量重點簡報；光譜軌跡座標取自 CIE 1931 2° 標準觀察者。圖示為原理示意，非特定廠牌結構。</p>
+</div>
+
+<script>
+(function(){
+  // ── 卡 1 顯示器 ──
+  var dispBtns=document.querySelectorAll('[data-disp]');
+  function setDisp(mode){
+    dispBtns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.disp===mode?'true':'false');});
+    var black=mode==='black';
+    document.getElementById('disp-lcd-rays').setAttribute('opacity',black?'.25':'1');
+    document.getElementById('disp-oled-rays').setAttribute('visibility',black?'hidden':'visible');
+    ['disp-o1','disp-o2','disp-o3'].forEach(function(id){document.getElementById(id).setAttribute('opacity',black?'.12':'1');});
+    document.getElementById('disp-lc-t').textContent=black?'液晶＋TFT：光閥（關，仍漏光）':'液晶＋TFT：光閥（開）';
+    document.getElementById('disp-lcd-out').setAttribute('fill',black?'#3A3A3A':'#FFFFFF');
+    document.getElementById('disp-oled-out').setAttribute('fill',black?'#000000':'#FFFFFF');
+    var t1=document.getElementById('disp-lcd-out-t'),t2=document.getElementById('disp-oled-out-t');
+    t1.textContent=black?'畫面：深灰（漏光）':'畫面：白'; t1.setAttribute('fill',black?'#FFFFFF':'#30343A');
+    t2.textContent=black?'畫面：真黑':'畫面：白'; t2.setAttribute('fill',black?'#FFFFFF':'#30343A');
+    document.getElementById('disp-note').textContent=black?'黑色：LCD 背光仍亮、液晶擋不完全；OLED 像素直接關閉不發光':'白色：LCD 讓背光通過；OLED 三色子像素一起發光（加法混色）';
+  }
+  dispBtns.forEach(function(b){b.addEventListener('click',function(){setDisp(b.dataset.disp);});});
+
+  // ── 卡 4 網點 ──
+  var NS='http://www.w3.org/2000/svg';
+  var fmOrder=(function(){var n=40*40,a=[],s=20261204;for(var i=0;i<n;i++)a.push(i);
+    for(var j=n-1;j>0;j--){s=(s*1103515245+12345)%2147483648;var k=s%(j+1),t=a[j];a[j]=a[k];a[k]=t;}return a;})();
+  function drawHT(p){
+    var t=p/100, am=document.getElementById('ht-am-g'), fm=document.getElementById('ht-fm-g');
+    am.innerHTML=''; fm.innerHTML='';
+    var c=20, r=c*Math.sqrt(t/Math.PI);
+    if(t>=0.999){var full=document.createElementNS(NS,'rect');full.setAttribute('width','160');full.setAttribute('height','160');am.appendChild(full);}
+    else if(t>0){for(var y=0;y<8;y++)for(var x=0;x<8;x++){var e=document.createElementNS(NS,'circle');
+      e.setAttribute('cx',x*c+c/2);e.setAttribute('cy',y*c+c/2);e.setAttribute('r',Math.min(r,c*0.75).toFixed(2));am.appendChild(e);}}
+    var n=Math.round(t*1600);
+    for(var i=0;i<n;i++){var q=fmOrder[i],d=document.createElementNS(NS,'rect');
+      d.setAttribute('x',(q%40)*4);d.setAttribute('y',Math.floor(q/40)*4);d.setAttribute('width','4');d.setAttribute('height','4');fm.appendChild(d);}
+    document.getElementById('ht-v').textContent=p+'%';
+  }
+  var sl=document.getElementById('ht-t'); sl.addEventListener('input',function(){drawHT(+sl.value);}); drawHT(+sl.value);
+
+  // ── 卡 6 色度圖 ──
+  var L=[[380, 0.1741, 0.005], [400, 0.1733, 0.0048], [420, 0.1714, 0.0051], [430, 0.1689, 0.0069], [440, 0.1644, 0.0109], [450, 0.1566, 0.0177], [460, 0.144, 0.0297], [470, 0.1241, 0.0578], [475, 0.1096, 0.0868], [480, 0.0913, 0.1327], [485, 0.0687, 0.2007], [490, 0.0454, 0.295], [495, 0.0235, 0.4127], [500, 0.0082, 0.5384], [505, 0.0039, 0.6548], [510, 0.0139, 0.7502], [515, 0.0389, 0.812], [520, 0.0743, 0.8338], [525, 0.1142, 0.8262], [530, 0.1547, 0.8059], [540, 0.2296, 0.7543], [550, 0.3016, 0.6923], [560, 0.3731, 0.6245], [570, 0.4441, 0.5547], [580, 0.5125, 0.4866], [590, 0.5752, 0.4242], [600, 0.627, 0.3725], [610, 0.6658, 0.334], [620, 0.6915, 0.3083], [630, 0.7079, 0.292], [640, 0.719, 0.2809], [650, 0.726, 0.274], [660, 0.73, 0.27], [680, 0.7334, 0.2666], [700, 0.7347, 0.2653]], X0=48,Y0=456,S=480, W=[0.3127,0.3290], SRGB=[[0.64,0.33],[0.30,0.60],[0.15,0.06]];
+  var svg=document.getElementById('cie-svg');
+  function P(x,y){return [X0+x*S,Y0-y*S];}
+  function rayHit(o,d){ // 射線與光譜軌跡（含紫紅線）求交
+    var best=null, segs=[];
+    for(var i=0;i<L.length-1;i++)segs.push([L[i],L[i+1],false]);
+    segs.push([L[L.length-1],L[0],true]);
+    segs.forEach(function(s){
+      var a=[s[0][1],s[0][2]], b=[s[1][1],s[1][2]], e=[b[0]-a[0],b[1]-a[1]];
+      var den=d[0]*e[1]-d[1]*e[0]; if(Math.abs(den)<1e-12)return;
+      var t=((a[0]-o[0])*e[1]-(a[1]-o[1])*e[0])/den, u=((a[0]-o[0])*d[1]-(a[1]-o[1])*d[0])/den;
+      if(t>1e-9&&u>=0&&u<=1&&(!best||t<best.t)){best={t:t,pt:[o[0]+t*d[0],o[1]+t*d[1]],wl:s[2]?null:s[0][0]+u*(s[1][0]-s[0][0]),purple:s[2]};}
+    });
+    return best;
+  }
+  function inside(pt,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];
+    if(((a[1]>pt[1])!==(b[1]>pt[1]))&&(pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+  var locPoly=L.map(function(p){return [p[1],p[2]];});
+  function setPt(x,y){
+    var dl=document.getElementById('cie-wl-l');
+    var pt=document.getElementById('cie-pt'), ln=document.getElementById('cie-line'), hit=document.getElementById('cie-hit');
+    var p=P(x,y); pt.setAttribute('cx',p[0]); pt.setAttribute('cy',p[1]); pt.setAttribute('visibility','visible');
+    document.getElementById('cie-xy').textContent='x = '+x.toFixed(3)+'，y = '+y.toFixed(3);
+    if(!inside([x,y],locPoly)){
+      ln.setAttribute('visibility','hidden');hit.setAttribute('visibility','hidden');
+      dl.textContent='主波長';document.getElementById('cie-wl').textContent='不存在';
+      document.getElementById('cie-pe').textContent='—';document.getElementById('cie-in').textContent='—';
+      document.getElementById('cie-why').textContent='這個點在馬蹄形外面：不是真實存在的顏色。所有真實色彩都落在光譜軌跡與紫紅線圍成的範圍內。';return;}
+    var d=[x-W[0],y-W[1]], len=Math.hypot(d[0],d[1]);
+    if(len<0.004){ln.setAttribute('visibility','hidden');hit.setAttribute('visibility','hidden');
+      dl.textContent='主波長';document.getElementById('cie-wl').textContent='白點本身沒有主波長';document.getElementById('cie-pe').textContent='0';
+      document.getElementById('cie-in').textContent='可顯示';document.getElementById('cie-why').textContent='白點的色純度為 0。';return;}
+    var h=rayHit(W,d), why;
+    var b=Math.hypot(h.pt[0]-W[0],h.pt[1]-W[1]), pe=len/b;
+    var q=P(h.pt[0],h.pt[1]), w=P(W[0],W[1]);
+    ln.setAttribute('x1',w[0]);ln.setAttribute('y1',w[1]);ln.setAttribute('x2',q[0]);ln.setAttribute('y2',q[1]);ln.setAttribute('visibility','visible');
+    hit.setAttribute('cx',q[0]);hit.setAttribute('cy',q[1]);hit.setAttribute('visibility','visible');
+    if(h.purple){var c=rayHit(W,[-d[0],-d[1]]);dl.textContent='補色波長';
+      document.getElementById('cie-wl').textContent='約 '+Math.round(c.wl)+' nm（標成 '+Math.round(c.wl)+'c）';
+      why='延長線交在紫紅線上：紫紅色在光譜中不存在，所以改從反方向找交點，稱為補色波長。';}
+    else{dl.textContent='主波長';document.getElementById('cie-wl').textContent='約 '+Math.round(h.wl)+' nm';
+      why='白點 → 該色 → 延長到彎邊，交點的波長就是主波長。';}
+    document.getElementById('cie-pe').textContent=pe.toFixed(2)+'（距離 a ÷ 距離 b）';
+    var ins=inside([x,y],SRGB);
+    document.getElementById('cie-in').textContent=ins?'在三角形內：可顯示':'在三角形外：sRGB 螢幕混不出來';
+    document.getElementById('cie-why').textContent=why+(ins?'':' 這個色在 sRGB 三角形外，三原色依格拉斯曼定律只能混出三角形內的色。');
+  }
+  var ptBtns=document.querySelectorAll('[data-pt]');
+  ptBtns.forEach(function(bn){bn.addEventListener('click',function(){
+    ptBtns.forEach(function(o){o.setAttribute('aria-pressed',o===bn?'true':'false');});
+    var v=bn.dataset.pt.split(',');setPt(+v[0],+v[1]);});});
+  svg.addEventListener('click',function(ev){
+    var r=svg.getBoundingClientRect(), sx=(ev.clientX-r.left)/r.width*460, sy=(ev.clientY-r.top)/r.height*492;
+    ptBtns.forEach(function(o){o.setAttribute('aria-pressed','false');});
+    setPt((sx-X0)/S,(Y0-sy)/S);
+  });
+  setPt(0.45,0.47);
+  // 底色（示意）：xy → sRGB，正規化到最大值
+  var cv=document.getElementById('cie-cv'), g=cv.getContext('2d'), sc=cv.width/460;
+  var img=g.createImageData(cv.width,cv.height);
+  function gam(u){return u<=0.0031308?12.92*u:1.055*Math.pow(u,1/2.4)-0.055;}
+  for(var py=0;py<cv.height;py++)for(var px=0;px<cv.width;px++){
+    var x=(px/sc-X0)/S, y=(Y0-py/sc)/S; if(y<=0.001||!inside([x,y],locPoly))continue;
+    var X=x/y, Z=(1-x-y)/y, R=3.2406*X-1.5372-0.4986*Z, G=-0.9689*X+1.8758+0.0415*Z, B=0.0557*X-0.2040+1.0570*Z;
+    var m=Math.min(R,G,B); if(m<0){R-=m;G-=m;B-=m;} var M=Math.max(R,G,B);
+    var k=(py*cv.width+px)*4; img.data[k]=255*gam(R/M); img.data[k+1]=255*gam(G/M); img.data[k+2]=255*gam(B/M); img.data[k+3]=150;}
+  g.putImageData(img,0,0);
+})();
+</script>
+</body>
+</html>

@@ -388,6 +388,10 @@ function home() {
     [el("button", { class: "btn primary", type: "button", disabled: wrongN ? null : "disabled", onclick: () => startSession("retry", "錯題重練", assembleRetry(), "依錯題") }, "開始")]));
   grid.append(modeCard("自由選題", "依科目、難度、領域篩選，自己挑題練習。建議搭配診斷卷標紅的領域。",
     [el("button", { class: "btn", type: "button", onclick: freePick }, "進入選題")]));
+  grid.append(modeCard("原理圖卡（色彩管理）", "顯示器、投影機、印表機、網點、數位相機、色度圖六張圖卡，有切換與滑桿可以動手看。先看懂再練題。",
+    [el("a", { class: "btn", href: "devices.html" }, "看圖卡")]));
+  grid.append(modeCard("色彩管理術語表", "64 個中英術語與 14 組最容易混淆的名詞，可搜尋、可列印。",
+    [el("a", { class: "btn", href: "terms.html" }, "看術語表")]));
   grid.append(modeCard("使用說明", "練習順序建議、實作題作答方式、難度標示。",
     [el("a", { class: "btn", href: "guide.html" }, "查看說明")]));
   v.append(grid);

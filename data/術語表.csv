@@ -1,0 +1,65 @@
+﻿分類,中文,English,一句話,對應題號
+光與光度,波長／頻率,wavelength / frequency,光速＝波長×頻率；波長越短，頻率與光子能量越高。,L13-7001
+光與光度,色散,dispersion,不同波長折射率不同，白光經稜鏡散成光譜；紫光偏折最多。,L13-7002
+光與光度,輻射通量,radiant flux (W),光源發出的物理能量，單位瓦特，與人眼感受無關。,L13-7003
+光與光度,光通量,luminous flux (lm),輻射通量乘上人眼光譜效率 V(λ)；555 nm 時 1 W 約 683 lm。,L13-7003
+光與光度,光強度,luminous intensity (cd),光源往某一方向發出的光量。,L13-7004
+光與光度,照度,illuminance (lx),照到平面上的光量，lm/m²；與距離平方成反比。,L13-7004
+光與光度,亮度,"luminance (cd/m², nit)",發光面看起來多亮；螢幕規格的 nit 就是 cd/m²。,L13-7004
+光與光度,明視覺光譜效率,V(λ) photopic luminous efficiency,人眼在明亮環境下對各波長的敏感度，峰值 555 nm；暗視覺峰值 507 nm。,L13-7003
+色度圖,光譜軌跡,spectrum locus,xy 色度圖上單一波長光連成的馬蹄形彎邊。,L13-7005
+色度圖,紫紅線,purple line,連接光譜軌跡兩端的直線，其上的紫紅色在光譜中不存在。,L13-7005
+色度圖,主波長,dominant wavelength,白點→樣品→延長交光譜軌跡的波長，對應色相。,L13-7006
+色度圖,補色波長,complementary wavelength,樣品延長線落在紫紅線時，改從反方向交到光譜軌跡的波長。,L13-7006
+色度圖,色純度,excitation purity,樣品到白點距離 ÷ 白點到邊界距離，0～1，對應彩度。,L13-7007
+色度圖,麥克亞當橢圓,MacAdam ellipses,xy 圖上「剛好看不出差異」的範圍，大小不一，證明 xy 不均勻。,L13-7008
+色度圖,u'v' 均勻色度圖,CIE 1976 UCS (u′v′),把 xy 拉伸得較均勻，常用於顯示器、LED 的色容差。,L13-7009
+色度圖,格拉斯曼定律,Grassmann's laws,兩色光混合落在兩點連線上；三原色圍成的三角形就是色域。,L13-7010
+色度圖,CIELUV,CIELUV,與 u'v' 相連，常用於顯示器、照明等加法混色。,L13-7014
+量測與色差,半高寬,full width at half maximum (FWHM),光譜在峰值一半高度的寬度；越窄越接近單色、越飽和。,L13-7011
+量測與色差,尖峰波長,peak wavelength,光譜能量最高的波長；LED 量測常與重心波長一起報告。,L13-7011
+量測與色差,透射量測,transmittance measurement,光穿過樣品再量；用於透明液體、薄膜，幾何如 0°/0°、d/0°。,L13-7012
+量測與色差,CIE94 色差,CIE94 (ΔE*94),加入權重：SL＝1、SC＝1＋0.045C*；彩度越高，彩度差越不敏感。,L13-7013
+顯示,液晶顯示器,liquid crystal display (LCD),背光＋偏光板＋液晶（光閥）＋彩色濾光片；非自發光，黑色會漏光。,L13-7107
+顯示,有機發光二極體,organic light-emitting diode (OLED),有機材料自發光，像素可單獨關閉，黑色深、對比高。,L13-7108
+顯示,微型 LED,Micro LED,無機微型 LED 自發光，亮度高、壽命長，成本仍高。,L13-7108
+顯示,色溫模式,white point / color temperature setting,9300 K 偏藍、6500 K（D65）用於 sRGB、5000 K（D50）用於印刷對色。,L13-7109
+顯示,數位微鏡裝置,digital micromirror device (DMD),DLP 投影機的核心，微鏡翻轉約 ±12° 控制光線。,L13-7110
+顯示,色輪,color wheel,單晶片 DLP 依時間輪流投出各色的旋轉濾色盤。,L13-7110
+顯示,時間混色,temporal color mixing,各色快速輪流出現，眼睛把它們合成一色；DLP 的成色方式。,L13-7110
+顯示,電子紙,"electronic paper (e-paper, E-ink)",帶電顏料粒子移動成像，反射環境光；雙穩態，換頁才耗電。,L13-7111
+印表機與印刷,熱氣泡噴墨,thermal inkjet,加熱元件讓墨水汽化成氣泡，把墨滴推出。,L13-7112
+印表機與印刷,壓電噴墨,piezoelectric inkjet,壓電元件通電變形擠出墨滴，不加熱；UV 印表機多採用。,L13-7112
+印表機與印刷,按需式噴墨,drop-on-demand (DOD),需要時才噴出墨滴；另一類是連續式噴墨。,L13-7112
+印表機與印刷,電子照相,electrophotography,雷射印表機：充電→雷射曝光→吸附碳粉→轉印→定影。,L13-7113
+印表機與印刷,定影,fusing,加熱加壓讓碳粉熔在紙上。,L13-7113
+印表機與印刷,熱昇華,dye sublimation,染料受熱昇華滲入相紙，每點濃度可調，連續調。,L13-7114
+印表機與印刷,熱溶轉印,thermal wax transfer,色帶上的蠟或樹脂受熱熔印到紙上，需靠網點。,L13-7114
+印表機與印刷,連續調,continuous tone,每一點本身就能有不同濃度，不需要網點。,L13-7114
+印表機與印刷,半色調,halftone,用網點的大小或疏密模擬深淺。,L13-7115
+印表機與印刷,調幅網點,AM screening (amplitude modulation),網點間距固定、改變大小；以網線數（lpi）表示細緻度。,L13-7115
+印表機與印刷,調頻網點,FM screening (frequency modulation),網點大小固定、改變疏密；不易撞網。,L13-7115
+印表機與印刷,撞網,moiré,網點網角衝突產生的干涉紋。,L13-7115
+印表機與印刷,灰成分替代,gray component replacement (GCR),在所有顏色中把 CMY 的灰成分換成 K，省墨、灰平衡穩。,L13-7116
+印表機與印刷,底色去除,under color removal (UCR),只在中性暗部把部分 CMY 換成 K。,L13-7116
+印表機與印刷,總墨量上限,total area coverage (TAC),CMYK 加總的上限，約 300%，避免不乾、透印。,L13-7116
+印表機與印刷,三維查表,"3D look-up table (3D LUT, CLUT)",以節點色票建表、節點間內插；用於非線性的印表機。,L13-7117
+印表機與印刷,內插,interpolation,由已知節點推算中間值，如三線性、四面體內插。,L13-7117
+相機與掃描,反射稿／透射稿,reflective / transparent original,照片印刷品是反射稿；底片正片是透射稿，要用透射光源。,L13-7101
+相機與掃描,彩色濾鏡陣列,color filter array (CFA),感測器前的濾鏡排列，每格只記一色；常見 Bayer RGGB。,L13-7102
+相機與掃描,拜耳排列,Bayer pattern,RGGB：綠 50%、紅藍各 25%。,L13-7102
+相機與掃描,色彩內插,demosaicing,由鄰近像素估算每格缺少的兩色。,L13-7103
+相機與掃描,原始檔,RAW,未經機內處理的感測器資料，高位元，可事後調白平衡。,L13-7104
+相機與掃描,景深,depth of field (DOF),前後清楚的範圍；f 值越大（光圈越小）景深越深。,L13-7105
+相機與掃描,曝光值,"exposure value (EV), APEX",Ev＝Av＋Tv＝Lv＋Sv；Ev 相同的光圈快門組合曝光量相同。,L13-7106
+相機與掃描,自動曝光,auto exposure (AE),依測光結果自動選光圈、快門組合。,L13-7106
+相機與掃描,白平衡,white balance (WB),去除光源色偏，讓白色物體呈中性；如灰色世界法。,
+色彩管理系統,特性化,characterization,量測裝置的色彩行為並建成描述檔；不同於「校正」。,L13-7201
+色彩管理系統,階調再現曲線,tone reproduction curve (TRC),數位值與線性光量的關係，如 gamma、GOG 模型。,L13-7201
+色彩管理系統,混色矩陣,3×3 mixing matrix,把線性 RGB 換成 XYZ；前提是通道獨立、加法混色成立。,L13-7201
+色彩管理系統,色彩校正矩陣,color correction matrix (CCM),把相機 RGB 轉到 XYZ 或 sRGB；用 ColorChecker 求得。,L13-7202
+色彩管理系統,色彩空間,"color space (sRGB, Display P3, Adobe RGB, ProPhoto RGB)",色域小到大：sRGB ＜ Display P3、Adobe RGB ＜ ProPhoto RGB。,L13-7203
+色彩管理系統,描述檔,ICC profile (.icc / .icm),描述裝置色彩的檔案；ICC 成立於 1993 年；可嵌入影像。,L13-7204
+色彩管理系統,描述檔連接空間,profile connection space (PCS),描述檔之間的共同語言，CIE XYZ 或 CIELAB，D50。,
+色彩管理系統,印刷標準,ISO 12647-2,平版印刷的紙張、實地色、網點擴大規範，對應 FOGRA、GRACoL 等描述檔。,L13-7205
+色彩管理系統,特性化導表,ECI2002 / IT8.7/4,量測建立印刷描述檔用的色塊導表。,L13-7205
