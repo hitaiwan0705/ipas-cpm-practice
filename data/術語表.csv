@@ -63,3 +63,17 @@
 色彩管理系統,描述檔連接空間,profile connection space (PCS),描述檔之間的共同語言，CIE XYZ 或 CIELAB，D50。,
 色彩管理系統,印刷標準,ISO 12647-2,平版印刷的紙張、實地色、網點擴大規範，對應 FOGRA、GRACoL 等描述檔。,L13-7205
 色彩管理系統,特性化導表,ECI2002 / IT8.7/4,量測建立印刷描述檔用的色塊導表。,L13-7205
+光與光度,柏金赫效應,Purkinje effect,光線變暗時由明視覺轉暗視覺，敏感峰 555→507 nm，紅變暗、藍綠相對亮。,L13-8001
+量測與色差,演色標準 CIE 224,CIE 224:2017 colour fidelity,參考指引列出的演色（色彩保真度）最新標準。,L13-8002
+量測與色差,小型 LED 量測 CIE 127,CIE 127:2007 LED measurement,小型 LED 的量測方法；區分全週光 4π 與半週光 2π。,L13-8002
+量測與色差,固態照明量測 LM-79,IES LM-79-08,LED 燈具的光通量、發光效率、色度量測方法。,L13-8003
+量測與色差,繞射光柵,diffraction grating,分光儀器中把光依波長散開的元件；色度計則用三片濾色片。,L13-8008
+量測與色差,色度計,colorimeter,用三片近似配色函數的濾色片直接得 XYZ，沒有光譜，無法判斷同色異譜。,L13-8008
+量測與色差,重心波長,centroid wavelength,依能量加權平均的波長；光譜不對稱時與尖峰波長不同。,L13-8009
+量測與色差,擴散透射,diffuse transmittance,用積分球收集散射穿透的光；霧面、半透明材料要用。,L13-8010
+量測與色差,參數因子 kL,parametric factor kL,色差公式明度項的分母；紡織用 kL = 2，放寬明度差。,L13-8011
+相機與掃描,感光度,ISO sensitivity,ISO 加倍＝多一級曝光；100→400 是兩級，快門可快兩級。,L13-8012
+印表機與印刷,K/S 值,Kubelka-Munk K/S,K/S＝(1−R)²÷2R，與色料濃度近似線性，用於電腦配色。,L13-8013
+顯示,膽固醇液晶,cholesteric LCD (ChLCD),螺旋結構選擇性反射特定色光的電子紙，雙穩態。,L13-8016
+顯示,迷你 LED 背光,Mini LED backlight,LCD 的分區背光技術，仍是 LCD；不要和自發光的 Micro LED 混淆。,L13-8015
+色彩管理系統,Display P3,Display P3 / DCI-P3,與 DCI-P3 原色相同；Display P3 用 D65 白點與類 sRGB 階調。,L13-8018

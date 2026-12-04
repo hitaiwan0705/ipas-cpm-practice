@@ -59,6 +59,11 @@
   .bayer span{width:28px;height:28px;display:grid;place-items:center;font-size:.75rem;font-weight:700;color:#fff;border-radius:2px}
   .cam-side{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;font-size:.9rem}
   .ext{font-size:.88rem;margin:0}
+  .predict{border:1px solid var(--accent);border-radius:6px;background:#EEF2FC;padding:10px 12px;font-size:.95rem}
+  .predict summary{cursor:pointer;font-weight:700;color:var(--accent)}
+  .predict summary::marker{color:var(--accent)}
+  .predict p{margin:8px 0 0}
+  @media print{.predict{background:#fff}}
   @media (max-width:640px){figure.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}figure.wide svg{min-width:660px}figure.wide::after{content:"← 左右滑動看完整圖 →";display:block;text-align:center;font-size:.78rem;color:var(--muted)}.cols3,.ht,.cie,.pair{grid-template-columns:1fr}.pair>div+div{border-left:0;border-top:1px solid var(--rule)}.cam-side{grid-template-columns:1fr}}
   @media print{body{background:#fff}.toc,.seg,.slider,.noprint{display:none}.dcard{break-inside:avoid;border:0;padding:0;margin:0 0 18px}@page{size:A4;margin:12mm}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -93,6 +98,7 @@
   <p class="eyebrow">卡 1｜L13203 顯示｜科目一 2.7</p>
   <h2>顯示器：光閥還是自己發光</h2>
   <p class="core">LCD 自己不發光，液晶只是控制背光通過多少的「閥」；OLED 與 Micro LED 是每個像素自己發光。</p>
+  <details class="predict"><summary>先預測：暗室裡兩台螢幕都顯示全黑畫面，LCD 和 OLED 哪一台看起來比較黑？先猜，再按「顯示黑色」驗證。</summary><p>OLED。LCD 的背光一直亮著，液晶關到最小仍會漏光，所以是深灰；OLED 像素直接關掉不發光，是真正的黑。</p></details>
   <div class="seg noprint" role="group" aria-label="切換畫面內容">
     <button type="button" data-disp="white" aria-pressed="true">顯示白色</button>
     <button type="button" data-disp="black" aria-pressed="false">顯示黑色</button>
@@ -133,9 +139,9 @@
       <text x="432" y="28" font-size="16" font-weight="700" fill="#30343A">OLED／Micro LED</text>
       <text x="432" y="48" font-size="12" fill="#5B6068">沒有背光，每個像素自己發光</text>
       <g id="disp-oled-rays" stroke-width="2">
-        <line x1="488" y1="196" x2="488" y2="96" stroke="#D33" marker-end="url(#disp-ar)"/>
-        <line x1="568" y1="196" x2="568" y2="96" stroke="#2A2" marker-end="url(#disp-ar)"/>
-        <line x1="648" y1="196" x2="648" y2="96" stroke="#36C" marker-end="url(#disp-ar)"/>
+        <line x1="488" y1="172" x2="488" y2="96" stroke="#D33" marker-end="url(#disp-ar)"/>
+        <line x1="568" y1="172" x2="568" y2="96" stroke="#2A2" marker-end="url(#disp-ar)"/>
+        <line x1="648" y1="172" x2="648" y2="96" stroke="#36C" marker-end="url(#disp-ar)"/>
       </g>
       <g font-size="12" fill="#30343A">
         <rect x="448" y="272" width="240" height="28" rx="4" fill="#F2F2EF" stroke="#30343A"/><text x="568" y="291" text-anchor="middle">基板＋TFT（控制電流）</text>
@@ -148,14 +154,14 @@
       <text id="disp-oled-out-t" x="568" y="79" text-anchor="middle" font-size="12" fill="#30343A">畫面：白</text>
       <text id="disp-note" x="360" y="328" text-anchor="middle" font-size="12" fill="#5B6068">白色：LCD 讓背光通過；OLED 三色子像素一起發光（加法混色）</text>
     </svg>
-    <figcaption>按「顯示黑色」：LCD 的液晶關到最小仍會漏光，所以暗室看起來是深灰；OLED 像素直接關掉，是真正的黑，對比因此較高。</figcaption>
+    <figcaption>按「顯示黑色」，比較兩邊的光線與「畫面」方塊哪裡變了。</figcaption>
   </figure>
   <div class="pair">
     <div class="h">最容易混淆</div>
     <div><b>LCD（非自發光）</b>背光＋偏光板＋液晶＋彩色濾光片。黑色偏灰，對比受漏光限制。</div>
     <div><b>OLED／Micro LED（自發光）</b>OLED 用有機材料、Micro LED 用無機微型 LED；像素可單獨關閉。</div>
   </div>
-  <p class="foot">也要會：螢幕色溫模式 9300 K 偏藍、6500 K 是 sRGB 的 D65、5000 K 用於印刷對色。對應題：<code>L13-7107</code> <code>L13-7108</code> <code>L13-7109</code></p>
+  <p class="foot">也要會：螢幕色溫模式 9300 K 偏藍、6500 K 是 sRGB 的 D65、5000 K 用於印刷對色。電子紙也是反射式、雙穩態：E-ink 靠帶電顏料粒子移動，膽固醇液晶（ChLCD）靠螺旋結構反射特定色光。注意 Micro LED（自發光）≠ Mini LED（LCD 的背光）。對應題：<code>L13-7107</code> <code>L13-7108</code> <code>L13-7109</code> <code>L13-7111</code> <code>L13-8015</code> <code>L13-8016</code></p>
 </section>
 
 <!-- ───────────── 2 投影機 ───────────── -->
@@ -163,6 +169,7 @@
   <p class="eyebrow">卡 2｜L13203 顯示｜科目一 2.7、科目三 2.3</p>
   <h2>投影機：輪流投色還是同時投色</h2>
   <p class="core">單晶片 DLP 用色輪「輪流」投出紅綠藍，靠眼睛的時間混色合成；3LCD 把白光分成三色，三片液晶「同時」投出。</p>
+  <details class="predict"><summary>先預測：看 DLP 投影時快速左右移動視線，白色文字邊緣可能出現什麼？換成 3LCD 會不會？先猜，再看下方時間軸。</summary><p>可能看到紅、綠、藍分開的「彩虹效應」，因為 DLP 任一瞬間只投一種顏色，眼睛移動時三色落在視網膜不同位置。3LCD 三色同時出現，不會有這個現象。</p></details>
   <figure class="wide">
     <svg viewBox="0 0 720 400" role="img" aria-labelledby="proj-title proj-desc">
       <title id="proj-title">DLP 與 3LCD 投影機的光路與時間比較</title>
@@ -220,7 +227,7 @@
         <text x="96" y="396" font-size="11" fill="#5B6068">時間 →　DLP：任一瞬間只有一色（時間混色）；3LCD：三色全程同時存在（空間合光）</text>
       </g>
     </svg>
-    <figcaption>DLP 快速移動視線時可能看到紅綠藍分離的「彩虹效應」，原因就是三色不是同時出現。</figcaption>
+    <figcaption>比較兩條時間軸：任一瞬間，DLP 和 3LCD 各有幾種顏色在投射？</figcaption>
   </figure>
   <div class="pair">
     <div class="h">最容易混淆</div>
@@ -235,6 +242,7 @@
   <p class="eyebrow">卡 3｜L13205 印刷｜科目一 2.7</p>
   <h2>印表機：色料怎麼上到紙上</h2>
   <p class="core">噴墨與雷射每一點只有「印／不印」，深淺要靠網點；熱昇華每一點能調濃度，是連續調。</p>
+  <details class="predict"><summary>先預測：用放大鏡分別看相片亭的熱昇華照片和噴墨照片，哪一張找不到網點？先猜，再看下方放大圖。</summary><p>熱昇華。它每一點能調濃度（連續調），不需要網點；噴墨和雷射每點只有印或不印，要靠網點表現深淺。</p></details>
   <div class="cols3">
     <div class="col">
       <h3>噴墨（墨水）</h3>
@@ -302,6 +310,7 @@
   <p class="eyebrow">卡 4｜L13205 印刷｜色彩複製評量重點</p>
   <h2>半色調網點：AM 改大小，FM 改疏密</h2>
   <p class="core">印刷油墨只有「有墨／沒墨」，所以用網點騙過眼睛：AM（調幅）網點間距固定、改變大小；FM（調頻）網點大小固定、改變疏密。</p>
+  <details class="predict"><summary>先預測：覆蓋率從 20% 拉到 60%：AM 的點「數量」會變嗎？FM 的點「大小」會變嗎？先猜，再拉滑桿。</summary><p>都不會。AM 點數固定（格子固定）、點變大；FM 點的大小固定、點變多。這就是「調幅」與「調頻」名稱的由來。</p></details>
   <div class="slider noprint">
     <label for="ht-t">網點覆蓋率</label>
     <input id="ht-t" type="range" min="0" max="100" step="5" value="40" aria-describedby="ht-v">
@@ -340,6 +349,7 @@
   <p class="eyebrow">卡 5｜L13204 攝影｜科目一 2.7、科目三 2.3</p>
   <h2>數位相機：從一格一色到一張 sRGB 照片</h2>
   <p class="core">感測器每格只記一種顏色（彩色濾鏡陣列），相機用色彩內插補齊三色，再做白平衡、色彩校正矩陣、色調曲線，最後存成 sRGB JPEG；RAW 則停在感測器資料，留到後製再做。</p>
+  <details class="predict"><summary>先預測：在黃色燈光的室內拍照，照片偏黃。回家想修正白平衡，用 RAW 還是 JPEG 比較好救？先猜，再看流程圖上 RAW 停在哪裡。</summary><p>RAW。JPEG 已在相機內做完白平衡並壓縮成 8 bit，事後硬拉容易斷階、失真；RAW 停在白平衡之前，可以直接重選白平衡。</p></details>
   <figure class="wide">
     <svg viewBox="0 0 736 236" role="img" aria-labelledby="cam-title cam-desc">
       <title id="cam-title">數位相機影像處理流程</title>
@@ -387,7 +397,7 @@
     <div><b>光圈大小 vs f 值</b>f 值越大、開口越小、景深越深（前後都清楚）；進光變少要放慢快門。</div>
     <div><b>曝光值 Ev = Av + Tv</b>Av = log₂(N²)、Tv = log₂(1/t)。f/8、1/125 秒：6 + 7 ≈ 13。</div>
   </div>
-  <p class="foot">對應題：<code>L13-7102</code> <code>L13-7103</code> <code>L13-7104</code> <code>L13-7105</code> <code>L13-7106</code> <code>L13-7202</code>（CCM 用 ColorChecker 求得）</p>
+  <p class="foot">對應題：<code>L13-7102</code> <code>L13-7103</code> <code>L13-7104</code> <code>L13-7105</code> <code>L13-7106</code> <code>L13-7202</code>（CCM 用 ColorChecker 求得）<code>L13-8012</code> <code>L13-8014</code><br>ISO 提高兩級（100 → 400），光圈不變時快門要快兩級（1/125 → 1/500）。掃描器用內建光源逐行讀取，照明固定；相機在現場光下一次曝光，所以更需要白平衡與色卡。</p>
 </section>
 
 <!-- ───────────── 6 色度圖 ───────────── -->
@@ -395,6 +405,7 @@
   <p class="eyebrow">卡 6｜L13103 色彩系統｜科目三 1.3–1.4</p>
   <h2>CIE xy 色度圖：主波長、色純度、色域</h2>
   <p class="core">馬蹄形彎邊是單一波長的光（光譜軌跡），底邊是紫紅線。從白點畫線穿過某色，交到彎邊的波長是「主波長」（色相）；某色離白點的距離占整段的比例是「色純度」（彩度）。</p>
+  <details class="predict"><summary>先預測：紫紅色 (0.40, 0.20) 的主波長是多少？先猜，再按上方「紫紅色」驗證。</summary><p>它沒有主波長：白點穿過它的延長線會交在紫紅線上，而紫紅色不在光譜裡。所以改從反方向找交點，得到補色波長，約 511 nm（標成 511c）。</p></details>
   <div class="seg noprint" role="group" aria-label="範例色">
     <button type="button" data-pt="0.45,0.47" aria-pressed="true">黃色</button>
     <button type="button" data-pt="0.20,0.20" aria-pressed="false">藍色</button>
@@ -439,7 +450,7 @@
     <div><b>主波長 vs 補色波長</b>延長線若落在紫紅線上（紫紅色），改從反方向交光譜軌跡，稱補色波長。</div>
     <div><b>xy vs u'v'</b>xy 圖知覺不均勻（麥克亞當橢圓在綠區大、藍區小）；1976 u'v' 圖較均勻，常用於顯示器與 LED 色容差。</div>
   </div>
-  <p class="foot">也要會：兩色光混合一定落在兩點連線上（格拉斯曼定律），所以三原色圍成的三角形就是色域，三角形外的色混不出來。對應題：<code>L13-7005</code>–<code>L13-7010</code></p>
+  <p class="foot">也要會：兩色光混合一定落在兩點連線上（格拉斯曼定律），所以三原色圍成的三角形就是色域，三角形外的色混不出來。對應題：<code>L13-7005</code>–<code>L13-7010</code> <code>L13-8006</code> <code>L13-8007</code></p>
 </section>
 
 <p class="meta">資料來源：iPAS 色彩規劃管理師參考指引（科目一 2.7、科目三 1.1–2.3）；陳鴻興〈色彩複製〉、徐明景〈色彩管理系統〉評量重點簡報；光譜軌跡座標取自 CIE 1931 2° 標準觀察者。圖示為原理示意，非特定廠牌結構。</p>
